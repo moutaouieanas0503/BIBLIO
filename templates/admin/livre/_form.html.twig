@@ -1,0 +1,41 @@
+{{ form_start(form) }}
+
+  <div class="space-y-4">
+
+    {{ form_row(form.titre, {
+      attr: {
+        class: 'w-full rounded-xl border border-slate-200 px-4 py-2'
+      }
+    }) }}
+
+    {{ form_row(form.auteur, {
+      attr: {
+        class: 'w-full rounded-xl border border-slate-200 px-4 py-2'
+      }
+    }) }}
+
+    {{ form_row(form.isbn, {
+      attr: {
+        class: 'w-full rounded-xl border border-slate-200 px-4 py-2'
+      }
+    }) }}
+
+    {% if form.categorie is defined %}
+      {{ form_row(form.categorie, {
+        attr: {
+          class: 'w-full rounded-xl border border-slate-200 px-4 py-2'
+        }
+      }) }}
+    {% endif %}
+
+    {{ form_row(form.disponible) }}
+
+  </div>
+
+  <div class="mt-6">
+    <button class="rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white ag-btn">
+      {{ button_label|default('Enregistrer') }}
+    </button>
+  </div>
+
+{{ form_end(form) }}

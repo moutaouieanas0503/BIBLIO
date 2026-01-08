@@ -1,0 +1,103 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes emprunts{% endblock %}
+
+{% block body %}
+<div class="ag-fade-up">
+
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Mes emprunts</h1>
+      <p class="text-slate-600 mt-1">Consulte l’état de tes emprunts et rends un livre en un clic.</p>
+    </div>
+
+    <a href="{{ path('etudiant_catalogue') }}"
+       class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 ag-btn">
+      ← Retour au catalogue
+    </a>
+  </div>
+
+  {# Flash messages #}
+  {% for label, messages in app.flashes %}
+    {% for message in messages %}
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-4 ag-card">
+        <p class="text-sm">
+          <span class="font-semibold text-brand-900">{{ label }}</span> : {{ message }}
+        </p>
+      </div>
+    {% endfor %}
+  {% endfor %}
+
+  {# Table card #}
+  <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white ag-card">
+    <div class="p-4 border-b border-slate-200">
+      <p class="text-sm text-slate-600">
+        Total : <span class="font-semibold text-slate-800">{{ emprunts|length }}</span>
+      </p>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-brand-50 text-brand-900">
+          <tr>
+            <th class="text-left px-4 py-3 font-semibold">Livre</th>
+            <th class="text-left px-4 py-3 font-semibold">Date emprunt</th>
+            <th class="text-left px-4 py-3 font-semibold">Date retour</th>
+            <th class="text-left px-4 py-3 font-semibold">Statut</th>
+            <th class="text-left px-4 py-3 font-semibold">Action</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-slate-100">
+        {% for e in emprunts %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-medium text-slate-900">
+              {{ e.livre ? e.livre.titre : '-' }}
+            </td>
+
+            <td class="px-4 py-3 text-slate-600">
+              {{ e.dateEmprunt ? e.dateEmprunt|date('Y-m-d H:i') : '-' }}
+            </td>
+
+            <td class="px-4 py-3 text-slate-600">
+              {{ e.dateRetour ? e.dateRetour|date('Y-m-d H:i') : '-' }}
+            </td>
+
+            <td class="px-4 py-3">
+              {% if e.status == 'rendu' %}
+                <span class="text-xs rounded-full bg-slate-100 px-2 py-1 text-slate-700">Rendu</span>
+              {% elseif e.status == 'en_cours' %}
+                <span class="text-xs rounded-full bg-brand-50 px-2 py-1 text-brand-900">En cours</span>
+              {% else %}
+                <span class="text-xs rounded-full bg-brand-50 px-2 py-1 text-brand-900">{{ e.status }}</span>
+              {% endif %}
+            </td>
+
+            <td class="px-4 py-3">
+              {% if e.status != 'rendu' %}
+                <form method="post" action="{{ path('etudiant_rendre', {'id': e.id}) }}">
+                  <input type="hidden" name="_token" value="{{ csrf_token('rendre' ~ e.id) }}">
+                  <button type="submit"
+                    class="rounded-xl bg-brand-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white ag-btn">
+                    Rendre
+                  </button>
+                </form>
+              {% else %}
+                <span class="text-slate-400">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5" class="px-4 py-8 text-slate-600 text-center">
+              Aucun emprunt.
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

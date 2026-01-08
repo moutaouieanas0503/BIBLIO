@@ -1,0 +1,124 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue{% endblock %}
+
+{% block body %}
+<div class="ag-fade-up">
+
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Catalogue des livres</h1>
+      <p class="text-slate-600 mt-1">Recherche par titre, auteur, catégorie ou ISBN.</p>
+    </div>
+
+    {# Barre de recherche #}
+    <form method="get" action="{{ path('etudiant_catalogue') }}"
+          class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+      <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        placeholder="Rechercher (titre, auteur, catégorie, ISBN)"
+        class="w-full sm:w-96 rounded-xl border border-slate-200 bg-white px-4 py-3 ag-ring"
+      />
+
+      <button type="submit"
+        class="rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white ag-btn">
+        Rechercher
+      </button>
+
+      {% if q %}
+        <a href="{{ path('etudiant_catalogue') }}"
+           class="text-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold hover:bg-slate-50 ag-btn">
+          Réinitialiser
+        </a>
+      {% endif %}
+    </form>
+  </div>
+
+  {# Messages flash #}
+  {% for label, messages in app.flashes %}
+    {% for message in messages %}
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-4 ag-card">
+        <p class="text-sm">
+          <span class="font-semibold text-brand-900">{{ label }}</span> : {{ message }}
+        </p>
+      </div>
+    {% endfor %}
+  {% endfor %}
+
+  {# Table (responsive) #}
+  <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white ag-card">
+    <div class="p-4 border-b border-slate-200 flex items-center justify-between gap-3">
+      <p class="text-sm text-slate-600">
+        Résultats : <span class="font-semibold text-slate-800">{{ livres|length }}</span>
+      </p>
+      <a href="{{ path('etudiant_emprunts') }}"
+         class="inline-flex items-center gap-2 rounded-xl bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-900 hover:brightness-95 ag-btn">
+        📚 Mes emprunts
+      </a>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-brand-50 text-brand-900">
+          <tr>
+            <th class="text-left px-4 py-3 font-semibold">Titre</th>
+            <th class="text-left px-4 py-3 font-semibold">Auteur</th>
+            <th class="text-left px-4 py-3 font-semibold">Catégorie</th>
+            <th class="text-left px-4 py-3 font-semibold">ISBN</th>
+            <th class="text-left px-4 py-3 font-semibold">Disponibilité</th>
+            <th class="text-left px-4 py-3 font-semibold">Action</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-slate-100">
+        {% for livre in livres %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-medium text-slate-900">{{ livre.titre }}</td>
+            <td class="px-4 py-3 text-slate-600">{{ livre.auteur }}</td>
+            <td class="px-4 py-3 text-slate-600">{{ livre.categorie ?? '-' }}</td>
+            <td class="px-4 py-3 text-slate-600">{{ livre.isbn ?? '-' }}</td>
+
+            <td class="px-4 py-3">
+              {% if livre.disponible %}
+                <span class="text-xs rounded-full bg-brand-50 px-2 py-1 text-brand-900">
+                  Disponible
+                </span>
+              {% else %}
+                <span class="text-xs rounded-full bg-red-50 px-2 py-1 text-red-700">
+                  Indisponible
+                </span>
+              {% endif %}
+            </td>
+
+            <td class="px-4 py-3">
+              {% if livre.disponible %}
+                <form method="post"
+                      action="{{ path('etudiant_emprunter', {'id': livre.id}) }}"
+                      class="inline">
+                  <input type="hidden" name="_token" value="{{ csrf_token('emprunter' ~ livre.id) }}">
+                  <button type="submit"
+                    class="rounded-xl bg-brand-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white ag-btn">
+                    Emprunter
+                  </button>
+                </form>
+              {% else %}
+                <span class="text-slate-400">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="6" class="px-4 py-8 text-slate-600 text-center">
+              Aucun livre trouvé.
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

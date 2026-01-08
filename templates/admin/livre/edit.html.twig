@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un livre{% endblock %}
+
+{% block body %}
+<div class="ag-fade-up max-w-3xl mx-auto">
+
+  <!-- Titre -->
+  <div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">
+      Modifier le livre
+    </h1>
+    <p class="text-slate-600 mt-1">
+      Modifiez les informations puis enregistrez.
+    </p>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="rounded-3xl bg-white border border-slate-200 p-6 ag-card">
+    {{ include('admin/livre/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+
+    <div class="mt-6 flex flex-col sm:flex-row gap-2">
+      <a href="{{ path('app_livre_index') }}"
+         class="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold hover:bg-slate-50 ag-btn">
+        ← Retour à la liste
+      </a>
+
+      <div class="sm:ml-auto">
+        {# Bouton supprimer (form delete) #}
+        <div class="inline-block">
+          {{ include('admin/livre/_delete_form.html.twig') }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

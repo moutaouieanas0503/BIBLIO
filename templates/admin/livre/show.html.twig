@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du livre{% endblock %}
+
+{% block body %}
+<div class="ag-fade-up max-w-3xl mx-auto">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">
+        Détails du livre
+      </h1>
+      <p class="text-slate-600 mt-1">
+        Informations complètes du livre.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <a href="{{ path('app_livre_edit', {'id': livre.id}) }}"
+         class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white ag-btn">
+        ✏️ Modifier
+      </a>
+
+      <a href="{{ path('app_livre_index') }}"
+         class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 ag-btn">
+        ← Retour
+      </a>
+    </div>
+  </div>
+
+  <!-- Détails -->
+  <div class="rounded-3xl bg-white border border-slate-200 p-6 ag-card">
+    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+
+      <div>
+        <dt class="text-slate-500">ID</dt>
+        <dd class="font-semibold text-slate-900">{{ livre.id }}</dd>
+      </div>
+
+      <div>
+        <dt class="text-slate-500">Titre</dt>
+        <dd class="font-semibold text-slate-900">{{ livre.titre }}</dd>
+      </div>
+
+      <div>
+        <dt class="text-slate-500">Auteur</dt>
+        <dd class="font-semibold text-slate-900">{{ livre.auteur }}</dd>
+      </div>
+
+      <div>
+        <dt class="text-slate-500">ISBN</dt>
+        <dd class="font-semibold text-slate-900">{{ livre.isbn }}</dd>
+      </div>
+
+      <div>
+        <dt class="text-slate-500">Disponible</dt>
+        <dd>
+          {% if livre.disponible %}
+            <span class="text-xs rounded-full bg-brand-50 px-2 py-1 text-brand-900 font-semibold">
+              Oui
+            </span>
+          {% else %}
+            <span class="text-xs rounded-full bg-red-50 px-2 py-1 text-red-700 font-semibold">
+              Non
+            </span>
+          {% endif %}
+        </dd>
+      </div>
+
+    </dl>
+  </div>
+
+  <!-- Actions -->
+  <div class="mt-6 flex flex-col sm:flex-row gap-2">
+    {{ include('admin/livre/_delete_form.html.twig') }}
+  </div>
+
+</div>
+{% endblock %}

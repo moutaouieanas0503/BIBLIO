@@ -1,0 +1,14 @@
+<form method="post"
+      action="{{ path('app_livre_delete', {'id': livre.id}) }}"
+      onsubmit="return confirm('Voulez-vous vraiment supprimer ce livre ?');"
+      class="inline-block">
+
+  <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">
+
+  <button
+    type="submit"
+    class="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:brightness-95 ag-btn">
+    🗑️ Supprimer
+  </button>
+
+</form>

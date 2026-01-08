@@ -1,0 +1,114 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<div class="min-h-[70vh] grid lg:grid-cols-2 gap-8 items-center">
+
+  <!-- Colonne gauche -->
+  <section class="ag-fade-up">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-900 leading-tight">
+      Connexion à la <span class="text-brand-600">Bibliothèque</span>
+    </h1>
+    <p class="mt-3 text-slate-600 max-w-xl">
+      Accède au catalogue, gère tes emprunts et consulte tes informations.
+    </p>
+
+    <div class="mt-6 grid sm:grid-cols-2 gap-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 ag-card">
+        <p class="font-semibold text-slate-900">📚 Catalogue</p>
+        <p class="text-sm text-slate-600 mt-1">Recherche par titre / auteur.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 ag-card">
+        <p class="font-semibold text-slate-900">🔁 Emprunts</p>
+        <p class="text-sm text-slate-600 mt-1">Suivi des retours et retards.</p>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-2xl bg-brand-50 p-5 border border-slate-200 ag-card">
+      <p class="text-sm font-semibold text-brand-900">💡 Conseil</p>
+      <p class="text-sm text-slate-700 mt-1">
+        Garde ton mot de passe confidentiel et déconnecte-toi après utilisation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Colonne droite (Formulaire) -->
+  <section class="ag-fade-up">
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 ag-glow">
+      <div class="flex items-center gap-3">
+        <div class="h-11 w-11 rounded-2xl bg-brand-50 grid place-items-center text-brand-900">🔐</div>
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-900">Se connecter</h2>
+          <p class="text-sm text-slate-600">Bienvenue 👋</p>
+        </div>
+      </div>
+
+      {% if error %}
+        <div class="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          {{ error.messageKey|trans(error.messageData, 'security') }}
+        </div>
+      {% endif %}
+
+      {% if app.user %}
+        <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
+          Vous êtes déjà connecté en tant que
+          <span class="font-semibold">{{ app.user.userIdentifier }}</span>.
+          <a href="{{ path('app_logout') }}" class="text-brand-600 font-semibold hover:underline">Déconnexion</a>
+        </div>
+      {% endif %}
+
+      <form method="post" class="mt-6 space-y-4">
+        <div>
+          <label for="inputEmail" class="text-sm font-medium text-slate-700">Email</label>
+          <input
+            type="email"
+            value="{{ last_username }}"
+            name="email"
+            id="inputEmail"
+            class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 ag-ring"
+            autocomplete="email"
+            required
+            autofocus
+          />
+        </div>
+
+        <div>
+          <label for="inputPassword" class="text-sm font-medium text-slate-700">Mot de passe</label>
+          <input
+            type="password"
+            name="password"
+            id="inputPassword"
+            class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 ag-ring"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <div class="flex items-center justify-between">
+          <label class="flex items-center gap-2 text-sm text-slate-700">
+            <input type="checkbox" name="_remember_me"
+                   class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600">
+            Se souvenir de moi
+          </label>
+
+          <span class="text-xs text-slate-500">
+            Mot de passe oublié ? (admin)
+          </span>
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-xl bg-brand-600 py-3 font-semibold text-white ag-btn">
+          Se connecter
+        </button>
+
+        <p class="text-xs text-slate-500 text-center">
+          © {{ "now"|date("Y") }} Bibliothèque Universitaire
+        </p>
+      </form>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
